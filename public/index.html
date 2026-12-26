@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sunpath Trails (demo) | Flights, hotels and travel packages</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23f97316'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="demo-banner">Demo site for testing. All trips and prices are made up. Nothing can be bought or booked.</p>
+
+  <header class="top">
+    <a class="brand" href="#home"><span class="sun"></span>Sunpath Trails</a>
+    <nav>
+      <a href="#packages">Packages</a>
+      <a href="#flights">Flights</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#trips">My trips <span id="trip-count" class="count">0</span></a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Your next trip, in one place</h1>
+    <p>Search sample holiday packages, flights and hotels.</p>
+    <form id="search" class="search">
+      <label>Where to?
+        <select id="destination"><option value="">Any destination</option></select>
+      </label>
+      <label>Travel date
+        <input type="date" id="date" required>
+      </label>
+      <label>Travellers
+        <input type="number" id="travellers" min="1" max="8" value="2" required>
+      </label>
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <main>
+    <div class="toolbar">
+      <h2 id="heading">Holiday packages</h2>
+      <label id="sort-wrap">Sort
+        <select id="sort">
+          <option value="popular">Most popular</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+    <p id="summary" class="muted" aria-live="polite"></p>
+    <div id="results" class="grid"></div>
+  </main>
+
+  <dialog id="booking">
+    <form id="booking-form">
+      <h3 id="b-title"></h3>
+      <p id="b-detail" class="muted"></p>
+      <label>Lead traveller name
+        <input id="b-name" value="Alex Sample" required>
+      </label>
+      <label>Email
+        <input id="b-email" type="email" value="alex@example.com" required>
+      </label>
+      <p class="muted small">Use made-up details. No payment is taken and your name and email are not saved or sent.</p>
+      <p class="total">Total <strong id="b-total"></strong></p>
+      <div class="actions">
+        <button type="button" id="b-cancel" class="ghost">Cancel</button>
+        <button type="submit">Confirm demo booking</button>
+      </div>
+    </form>
+    <div id="booking-done" hidden>
+      <h3>Demo booking confirmed</h3>
+      <p>Reference <strong id="b-ref"></strong></p>
+      <p class="muted">This is not a real reservation. It is saved only in this browser.</p>
+      <div class="actions">
+        <button type="button" id="b-close">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>Sunpath Trails is a fictional company. Built as a deployment test.</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
